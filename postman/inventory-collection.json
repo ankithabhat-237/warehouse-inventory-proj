@@ -1,0 +1,67 @@
+{
+  "info": {
+    "name": "Warehouse Inventory API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Create Item",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\"itemCode\":\"ITM-010\",\"itemName\":\"Safety Helmet\",\"category\":\"PPE\",\"unit\":\"Nos\",\"reorderLevel\":20,\"active\":true}"},
+        "url": {"raw": "http://localhost:8080/api/items", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "items"]}
+      }
+    },
+    {
+      "name": "2. Get All Items",
+      "request": {
+        "method": "GET",
+        "url": {"raw": "http://localhost:8080/api/items", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "items"]}
+      }
+    },
+    {
+      "name": "3. Create Stock Receipt",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\"receiptNumber\":\"REC-2001\",\"item\":{\"itemId\":1},\"warehouse\":{\"warehouseId\":1},\"receiptDate\":\"2026-12-05\",\"quantity\":100,\"referenceNumber\":\"PO-99\"}"},
+        "url": {"raw": "http://localhost:8080/api/stock-receipts", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "stock-receipts"]}
+      }
+    },
+    {
+      "name": "4. Create Stock Issue (Valid)",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\"issueNumber\":\"ISS-2001\",\"item\":{\"itemId\":1},\"warehouse\":{\"warehouseId\":1},\"issueDate\":\"2026-12-05\",\"quantity\":20,\"issuedTo\":\"Electrical Team\"}"},
+        "url": {"raw": "http://localhost:8080/api/stock-issues", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "stock-issues"]}
+      }
+    },
+    {
+      "name": "5. Create Stock Issue (Rejected - Negative Stock)",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\"issueNumber\":\"ISS-ERR\",\"item\":{\"itemId\":1},\"warehouse\":{\"warehouseId\":1},\"issueDate\":\"2026-12-05\",\"quantity\":99999,\"issuedTo\":\"Test\"}"},
+        "url": {"raw": "http://localhost:8080/api/stock-issues", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "stock-issues"]}
+      }
+    },
+    {
+      "name": "6. Create Stock Transfer",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\"transferNumber\":\"TRF-2001\",\"item\":{\"itemId\":1},\"fromWarehouse\":{\"warehouseId\":1},\"toWarehouse\":{\"warehouseId\":2},\"transferDate\":\"2026-12-05\",\"quantity\":15,\"status\":\"COMPLETED\"}"},
+        "url": {"raw": "http://localhost:8080/api/stock-transfers", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "stock-transfers"]}
+      }
+    },
+    {
+      "name": "7. Get Warehouse Balances",
+      "request": {
+        "method": "GET",
+        "url": {"raw": "http://localhost:8080/api/inventory/balances?warehouseId=1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "inventory", "balances"], "query": [{"key": "warehouseId", "value": "1"}]}
+      }
+    }
+  ]
+}
